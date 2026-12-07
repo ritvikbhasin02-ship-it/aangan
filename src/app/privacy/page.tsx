@@ -8,16 +8,16 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-export default function PrivacyPage() {
+export default function Page() {
   return (
     <>
-      <PageHeader title={privacy.title} lede={privacy.lede} />
-      <div className="mx-auto max-w-3xl px-5 py-14 space-y-8">
+      <PageHeader title={privacy.title} lede={privacy.lede} trail={[{ name: privacy.title }]} />
+      <div className="wrap-narrow prose-legal py-14 md:py-20">
         {privacy.sections.map((s) => (
           <section key={s.heading}>
-            <h2 className="text-2xl font-semibold">{s.heading}</h2>
+            <h2>{s.heading}</h2>
             {s.body.map((p) => (
-              <p key={p} className="mt-3">
+              <p key={p} className="text-ink-soft">
                 {p}
               </p>
             ))}

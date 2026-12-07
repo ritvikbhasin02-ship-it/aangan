@@ -18,7 +18,7 @@ export default function OpengraphImage() {
           justifyContent: "center",
           padding: 80,
           background: p.indigo,
-          color: p.cream,
+          color: p.paper,
           position: "relative",
         }}
       >
@@ -43,7 +43,7 @@ export default function OpengraphImage() {
             width: 150,
             height: 150,
             borderRadius: 150,
-            background: p.cream,
+            background: p.paper,
             display: "flex",
           }}
         />

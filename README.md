@@ -36,6 +36,7 @@ See `.env.example`. `NEXT_PUBLIC_*` variables are baked in at build time, so reb
 - `src/data/*.ts`: all page copy, programs, funders, news.
 - `src/lib/payments.ts`: gateway interface and gate.
 - `src/app/api/{donate,subscribe}`: API routes.
+- `src/components/SmartImage.tsx` + `public/images/`: real photos drop in by filename (see `public/images/README.md`); gradient fallbacks until then.
 - `INPUTS_NEEDED.md`: every placeholder (`TODO_REAL_DATA`) and legal prerequisite.
 
 ## Deploy on Vercel
@@ -48,4 +49,4 @@ See `.env.example`. `NEXT_PUBLIC_*` variables are baked in at build time, so reb
 
 ## Content rules
 
-Say "trust in formation". Do not add registration, tax-exemption or receipt claims, figures or impact numbers, named trustees or people, or anything that imitates another organisation, until the facts exist and are verified. Palette is fixed: indigo `#2B3A67`, cream `#FBF7F0`, sage `#7F9D8A`, plum `#7A3B5E`, ink `#1D2233`.
+Say "trust in formation". Do not add registration, tax-exemption or receipt claims, figures or impact numbers, named trustees or people, or anything that imitates another organisation, until the facts exist and are verified. Palette is fixed: cool off-white `#F6F7F6` and white backgrounds, ink `#1B1E27`, indigo `#273469` (primary), sage `#7F9D8A`, plum `#7A3B5E` (restrained accent), cool greige `#E6E7E5` surfaces. No yellow, orange, ivory or gold anywhere. Tailwind's default colour scale is stripped in `globals.css`.

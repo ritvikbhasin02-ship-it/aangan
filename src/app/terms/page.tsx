@@ -4,20 +4,20 @@ import { PageHeader } from "@/components/PageHeader";
 
 export const metadata = pageMeta({
   title: terms.title,
-  description: "Terms for the Aangan website. Draft pending legal review.",
+  description: "Terms for using the Aangan website. Draft pending legal review.",
   path: "/terms",
 });
 
-export default function TermsPage() {
+export default function Page() {
   return (
     <>
-      <PageHeader title={terms.title} lede={terms.lede} />
-      <div className="mx-auto max-w-3xl px-5 py-14 space-y-8">
+      <PageHeader title={terms.title} lede={terms.lede} trail={[{ name: terms.title }]} />
+      <div className="wrap-narrow prose-legal py-14 md:py-20">
         {terms.sections.map((s) => (
           <section key={s.heading}>
-            <h2 className="text-2xl font-semibold">{s.heading}</h2>
+            <h2>{s.heading}</h2>
             {s.body.map((p) => (
-              <p key={p} className="mt-3">
+              <p key={p} className="text-ink-soft">
                 {p}
               </p>
             ))}

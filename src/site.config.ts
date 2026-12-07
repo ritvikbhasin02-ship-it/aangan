@@ -34,11 +34,15 @@ export const siteConfig = {
    * Used where CSS variables are unavailable (e.g. the OG image).
    */
   palette: {
-    indigo: "#2B3A67",
-    cream: "#FBF7F0",
+    paper: "#F6F7F6",
+    white: "#FFFFFF",
+    ink: "#1B1E27",
+    indigo: "#273469",
+    indigoDeep: "#1B2550",
     sage: "#7F9D8A",
+    sageLight: "#C6D6CC",
     plum: "#7A3B5E",
-    ink: "#1D2233",
+    greige: "#E6E7E5",
   },
 
   flags: {

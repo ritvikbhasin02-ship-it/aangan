@@ -33,6 +33,6 @@ None of the following exists yet, and the site must not imply otherwise until ea
 | env | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_FASHION_URL`, `NEXT_PUBLIC_DOG_URL` |
 | env | `SUBSCRIBE_ENDPOINT` (and token): email provider or form backend |
 | env | `NEXT_PUBLIC_GA_ID` (optional) |
-| `src/components/ImageSlot.tsx` users | Approved imagery: commissioned art or consented photos only. No stock photos |
+| `public/images/*` (see `public/images/README.md`) | Approved imagery: commissioned art or consented photos only. No stock photos, no identifiable child faces |
 | `src/app/layout.tsx` | NGO/Organization JSON-LD, add only in `live` mode with real registered details |
 | `src/lib/payments.ts` | Real gateway `createOrder`, after legal clearance |

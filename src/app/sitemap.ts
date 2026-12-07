@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/site.config";
 import { newsPosts } from "@/data/news";
+import { programs } from "@/data/programs";
 
 const paths = [
   "/",
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (siteConfig.flags.isPreview) return [];
   return [
     ...paths.map((p) => ({ url: `${siteConfig.url}${p === "/" ? "" : p}` })),
+    ...programs.map((p) => ({ url: `${siteConfig.url}/programs/${p.id}` })),
     ...newsPosts.map((n) => ({ url: `${siteConfig.url}/news/${n.slug}`, lastModified: n.date })),
   ];
 }

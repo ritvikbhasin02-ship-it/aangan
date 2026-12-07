@@ -9,7 +9,14 @@ type State =
   | { kind: "success" }
   | { kind: "error"; message: string };
 
-export function SubscribeForm({ source = "site" }: { source?: string }) {
+export function SubscribeForm({
+  source = "site",
+  tone = "light",
+}: {
+  source?: string;
+  tone?: "light" | "dark";
+}) {
+  const dark = tone === "dark";
   const id = useId();
   const [state, setState] = useState<State>({ kind: "idle" });
 
@@ -44,8 +51,8 @@ export function SubscribeForm({ source = "site" }: { source?: string }) {
   const sending = state.kind === "sending";
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="max-w-lg">
-      <label htmlFor={`${id}-email`} className="block font-medium text-ink">
+    <form onSubmit={onSubmit} noValidate={false} className={`max-w-lg ${dark ? "on-dark" : ""}`}>
+      <label htmlFor={`${id}-email`} className={`block font-medium ${dark ? "text-white" : "text-ink"}`}>
         Email address
       </label>
       <div className="mt-2 flex flex-col gap-3 sm:flex-row">
@@ -57,7 +64,7 @@ export function SubscribeForm({ source = "site" }: { source?: string }) {
           autoComplete="email"
           maxLength={254}
           aria-describedby={`${id}-help`}
-          className="min-h-12 flex-1 rounded-lg border-2 border-indigo bg-cream px-4 text-ink placeholder:text-ink/60"
+          className={`min-h-12 flex-1 rounded-lg border-2 px-4 text-ink placeholder:text-ink/60 ${dark ? "border-white bg-white" : "border-indigo bg-white"}`}
           placeholder="you@example.com"
         />
         {/* honeypot */}
@@ -70,22 +77,22 @@ export function SubscribeForm({ source = "site" }: { source?: string }) {
         <button
           type="submit"
           disabled={sending}
-          className="min-h-12 rounded-lg bg-indigo px-6 font-medium text-cream hover:bg-plum disabled:opacity-70"
+          className="btn btn-solid shrink-0"
         >
           {sending ? "Sending…" : "Get updates"}
         </button>
       </div>
-      <p id={`${id}-help`} className="mt-2 text-sm text-ink/80">
+      <p id={`${id}-help`} className={`mt-2 text-sm ${dark ? "text-sage-light" : "text-ink-soft"}`}>
         We&apos;ll use your email only to send updates about Aangan.{" "}
-        <Link href="/privacy" className="text-indigo underline hover:text-plum">
+        <Link href="/privacy" className={`underline ${dark ? "text-white hover:text-sage-light" : "text-indigo hover:text-plum"}`}>
           Privacy
         </Link>
       </p>
       <div role="status" aria-live="polite" className="mt-3 min-h-6">
         {state.kind === "success" ? (
-          <p className="text-indigo font-medium">Thank you. We&apos;ll write when there is something real to share.</p>
+          <p className={`font-medium ${dark ? "text-white" : "text-indigo"}`}>Thank you. We&apos;ll write when there is something real to share.</p>
         ) : null}
-        {state.kind === "error" ? <p className="text-plum font-medium">{state.message}</p> : null}
+        {state.kind === "error" ? <p className={`font-medium ${dark ? "rounded bg-white px-2 py-1 text-plum" : "text-plum"}`}>{state.message}</p> : null}
       </div>
     </form>
   );

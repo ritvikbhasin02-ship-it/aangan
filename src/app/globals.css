@@ -1,14 +1,21 @@
 @import "tailwindcss";
 
-/* Remove Tailwind's default palette entirely: only the Aangan palette exists. */
+/* Aangan palette only. Tailwind's default colour scale is removed so no
+   off-brand colour can be used by accident. */
 @theme {
   --color-*: initial;
 
-  --color-indigo: #2b3a67;
-  --color-cream: #fbf7f0;
+  --color-paper: #f6f7f6;
+  --color-white: #ffffff;
+  --color-greige: #e6e7e5;
+  --color-ink: #1b1e27;
+  --color-ink-soft: #494e5b;
+  --color-indigo: #273469;
+  --color-indigo-deep: #1b2550;
   --color-sage: #7f9d8a;
+  --color-sage-light: #c6d6cc;
+  --color-sage-deep: #3f6150;
   --color-plum: #7a3b5e;
-  --color-ink: #1d2233;
 
   --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -16,34 +23,44 @@
 
 :root {
   color-scheme: light;
-  --indigo: #2b3a67;
-  --cream: #fbf7f0;
+  --paper: #f6f7f6;
+  --white: #ffffff;
+  --greige: #e6e7e5;
+  --ink: #1b1e27;
+  --indigo: #273469;
   --sage: #7f9d8a;
   --plum: #7a3b5e;
-  --ink: #1d2233;
 }
 
 html {
-  background: var(--cream);
+  background: var(--paper);
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   font-family: var(--font-display);
+  font-weight: 600;
   color: var(--indigo);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+
+img {
+  max-width: 100%;
 }
 
 a {
@@ -55,10 +72,189 @@ a {
   outline-offset: 3px;
   border-radius: 2px;
 }
+.on-dark :focus-visible {
+  outline-color: var(--white);
+}
 
 ::selection {
   background: var(--sage);
   color: var(--ink);
+}
+
+.on-dark h1,
+.on-dark h2,
+.on-dark h3,
+.on-dark h4 {
+  color: var(--white);
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 80rem);
+    margin-inline: auto;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      width: min(100% - 5rem, 80rem);
+    }
+  }
+  .wrap-narrow {
+    width: min(100% - 2.5rem, 48rem);
+    margin-inline: auto;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.8rem 1.6rem;
+    border-radius: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: 2px solid var(--indigo);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+    cursor: pointer;
+  }
+  .btn-solid {
+    background: var(--indigo);
+    color: var(--white);
+  }
+  .btn-solid:hover {
+    background: var(--plum);
+    border-color: var(--plum);
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--indigo);
+  }
+  .btn-line:hover {
+    background: var(--indigo);
+    color: var(--white);
+  }
+  .on-dark .btn-solid {
+    background: var(--white);
+    color: var(--indigo);
+    border-color: var(--white);
+  }
+  .on-dark .btn-solid:hover {
+    background: var(--greige);
+    border-color: var(--greige);
+  }
+  .on-dark .btn-line {
+    color: var(--white);
+    border-color: var(--white);
+  }
+  .on-dark .btn-line:hover {
+    background: var(--white);
+    color: var(--indigo);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .link-u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    text-decoration: none;
+    transition: background-size 0.3s ease;
+  }
+  .link-u:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    background: var(--white);
+    color: var(--ink);
+    border: 2px solid var(--indigo);
+    border-radius: 0.5rem;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+  }
+  .field::placeholder {
+    color: var(--ink);
+    opacity: 0.6;
+  }
+
+  /* Long-form reading typography */
+  .prose-aangan p {
+    margin-bottom: 1.4rem;
+    font-size: 1.1875rem;
+    line-height: 1.85;
+  }
+  .prose-aangan h2 {
+    font-size: 1.9rem;
+    margin: 2.5rem 0 1rem;
+  }
+  .prose-legal p {
+    margin-bottom: 1.1rem;
+    max-width: 65ch;
+  }
+  .prose-legal h2 {
+    font-size: 1.6rem;
+    margin: 2.25rem 0 0.75rem;
+  }
+
+  .pullquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--indigo);
+  }
+  .on-dark .pullquote {
+    color: var(--white);
+  }
+
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-2 {
+    animation: rise 0.9s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .rise-3 {
+    animation: rise 0.9s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .plus-v {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -68,7 +264,8 @@ a {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
 }
