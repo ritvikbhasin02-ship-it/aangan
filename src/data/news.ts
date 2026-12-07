@@ -23,7 +23,7 @@ export const newsPosts: NewsPost[] = [
       "We've begun setting up a children's welfare trust funded by two businesses. Here's the idea and what's next.",
       "The idea is simple. Most small charities depend entirely on fundraising, which means the work can stop when the appeals slow down. Aangan is being set up to be funded first by a share of two working businesses' profits, so that steady support for children's education, nutrition, health and safe spaces doesn't wait for the next donation.",
       "We're in formation now. That means we are not yet registered, we are not collecting donations, and we have no programs running. We would rather say that plainly than let anyone assume otherwise.",
-      "Four planned focus areas guide our thinking: education, nutrition, health and safe spaces. Each is described on the Programs page, and each is marked as planned because none has begun.",
+      "Six planned focus areas guide our thinking: education, nutrition, health, safe spaces, street dogs and warm clothes. Each is described on the Programs page, and each is marked as planned because none has begun.",
       "What's next: we'll complete the formal steps with professional advisers, and we'll publish each step here as it's done. If you'd like to hear when there is something real to share, you can leave your email on the Support page.",
     ],
   },

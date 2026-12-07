@@ -10,7 +10,7 @@ import { CtaBand } from "@/components/CtaBand";
 export const metadata = pageMeta({
   title: programsPage.title,
   description:
-    "Four planned focus areas for Aangan, a children's welfare trust in formation: education, nutrition, health and safe spaces. None is running yet.",
+    "Six planned focus areas for Aangan, a welfare trust in formation: education, nutrition, health, safe spaces, street dogs and warm clothes. None is running yet.",
   path: "/programs",
 });
 

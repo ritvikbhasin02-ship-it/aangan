@@ -42,7 +42,7 @@ export const home = {
   },
   programs: {
     eyebrow: "Programs",
-    heading: "Four planned focus areas",
+    heading: "Six planned focus areas",
     intro: "These are the areas we plan to focus on. None is running yet.",
   },
   promise: {
@@ -98,7 +98,7 @@ export const home = {
     },
     {
       q: "Is any program running?",
-      a: "No. The four focus areas are plans, and each is marked as planned. We will not describe any as running until it is.",
+      a: "No. The six focus areas are plans, and each is marked as planned. We will not describe any as running until it is.",
     },
     {
       q: "Who funds Aangan?",
@@ -173,7 +173,7 @@ export const about = {
 export const programsPage = {
   title: "Programs",
   eyebrow: "What we plan to do",
-  lede: "Four planned focus areas. Each is marked as planned because none is running yet.",
+  lede: "Six planned focus areas. Each is marked as planned because none is running yet.",
   approach: {
     heading: "How we will choose and begin",
     body: [

@@ -17,7 +17,7 @@ export type Program = {
 };
 
 /**
- * All four programs are PLANNED focus areas. None is running. Do not add
+ * All six programs are PLANNED focus areas. None is running. Do not add
  * figures, partner names, locations or outcomes until they are real and
  * verified (see INPUTS_NEEDED.md).
  */
@@ -28,7 +28,7 @@ export const programs: Program[] = [
     description: "Keeping children in school: materials, tuition support, safe study spaces.",
     status: "Planned focus area",
     image: "/images/program-education.jpg",
-    imageAlt: "A bright classroom with desks, books and school supplies laid out for the day",
+    imageAlt: "A flat lay of school supplies — a notebook, pencils, scissors and a protractor",
     lede: "Helping children stay in school and keep learning, with the practical things that make that possible.",
     why: [
       "A child's schooling rarely ends in one dramatic moment. It tends to fray: a missing notebook, a school uniform that no longer fits, a quiet corner that does not exist at home, a term of lessons that nobody could help with.",
@@ -67,7 +67,7 @@ export const programs: Program[] = [
     description: "Regular, healthy meals for children who need them.",
     status: "Planned focus area",
     image: "/images/program-nutrition.jpg",
-    imageAlt: "A simple, healthy meal of rice, dal and vegetables served on steel plates",
+    imageAlt: "Bowls of rice, lentils and beans — the staples of a simple meal",
     lede: "Regular, healthy meals for children who need them, so hunger is not what stands between a child and their day.",
     why: [
       "A hungry child struggles to concentrate, to play and to stay well. Food is the least complicated kind of care there is, and one of the most important.",
@@ -106,7 +106,7 @@ export const programs: Program[] = [
     description: "Check-ups, basic care and awareness.",
     status: "Planned focus area",
     image: "/images/program-health.jpg",
-    imageAlt: "A calm check-up room with a small bed, a stethoscope and a first-aid kit on a table",
+    imageAlt: "A first-aid kit laid out — bandages, gauze, scissors and antiseptic",
     lede: "Check-ups, basic care and awareness, so small problems are caught before they become large ones.",
     why: [
       "Many health problems in childhood are manageable when they are noticed early, and difficult when they are not. A routine check-up, a pair of glasses or a proper explanation of hygiene can change a good deal.",
@@ -145,7 +145,7 @@ export const programs: Program[] = [
     description: "Places to learn and play, protected and supervised.",
     status: "Planned focus area",
     image: "/images/program-safe-spaces.jpg",
-    imageAlt: "An empty, sunlit courtyard play area with soft mats and a low wall",
+    imageAlt: "Empty blue swings in a sunlit, open playground",
     lede: "Places to learn and play, protected and supervised, where a child can simply be a child.",
     why: [
       "A child needs somewhere that is theirs for a few hours: warm, watched over and free of worry. Play and company are not luxuries. They are how children grow.",
@@ -177,6 +177,60 @@ export const programs: Program[] = [
     ],
     reporting:
       "We will publish our safeguarding approach before any space opens, and report on the program in the open once it does.",
+  },
+  {
+    id: "dog-shelter",
+    title: "Street dogs",
+    description: "Food, water and basic care for the street dogs around us.",
+    status: "Planned focus area",
+    image: "/images/program-dog-shelter.jpg",
+    imageAlt: "A volunteer putting out food for a group of street dogs at a shelter",
+    lede: "Food, water, shelter and basic care for the street dogs who share our streets and depend on nobody in particular.",
+    why: [
+      "Street dogs live at the edge of everyone's attention. They are fed when someone remembers and ignored when nobody does, and the cost of that falls hardest in the heat of summer and the cold of winter.",
+      "Care for animals and care for people are not separate kinds of kindness. We want this to sit beside our work for children, not compete with it, and to be done humanely and in step with local vets and municipal rules.",
+    ],
+    ideas: [
+      { title: "Feeding and water", body: "Regular feeding points and clean water, especially in the months when strays suffer most." },
+      { title: "Basic veterinary care", body: "Vaccination, deworming and treatment of injuries, carried out by qualified vets." },
+      { title: "Sterilisation support", body: "Supporting humane sterilisation drives so the street-dog population is managed without cruelty." },
+      { title: "Shelter from the extremes", body: "Simple shelter and help for dogs through the worst of the heat, cold and monsoon." },
+    ],
+    principles: [
+      "Work with qualified vets and local authorities, not around them.",
+      "Humane methods only — never cruelty, never culling.",
+      "Help animals without taking resources from the children's work.",
+      "Encourage coexistence between dogs and the neighbourhood.",
+    ],
+    reporting:
+      "Once this work begins, we plan to publish what was done, what it cost and which vets and partners were involved, on the Transparency page.",
+  },
+  {
+    id: "warm-clothes",
+    title: "Warm clothes",
+    description: "Warm clothing and everyday basics for people who go without.",
+    status: "Planned focus area",
+    image: "/images/program-warm-clothes.jpg",
+    imageAlt: "Folded clothes being sorted into a cardboard box for donation",
+    lede: "Warm clothes and everyday basics for families, elders and children who go without, especially through the coldest months.",
+    why: [
+      "A warm layer is a small thing to give and a large thing to go without. Winter is hard on anyone who sleeps rough or heats their home poorly, and good clothing that someone no longer needs can keep another person well.",
+      "The difficulty with clothing drives is rarely collecting — it is sorting, cleaning and handing things over with dignity. That is the part we want to take seriously rather than simply moving bags from one place to another.",
+    ],
+    ideas: [
+      { title: "Winter drives", body: "Collecting warm clothing and blankets before the cold sets in, rather than after." },
+      { title: "Sorted and clean", body: "Checking, cleaning and sorting what is given, so people receive clothes they would actually choose to wear." },
+      { title: "Given with dignity", body: "Handing things over quietly and respectfully, never as a spectacle for a photograph." },
+      { title: "Year-round basics", body: "Everyday essentials beyond winter — school shoes, uniforms and the basics a family struggles to replace." },
+    ],
+    principles: [
+      "Dignity in how things are given, always.",
+      "Quality and cleanliness before quantity.",
+      "Never photograph a person to advertise their need.",
+      "Give what is genuinely useful, not what is merely surplus.",
+    ],
+    reporting:
+      "When a drive runs, we plan to publish what was collected, how it was distributed and what we learned, on the Transparency page.",
   },
 ];
 

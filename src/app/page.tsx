@@ -102,7 +102,7 @@ export default function HomePage() {
             <p className="mt-4 max-w-xl text-ink-soft">{home.programs.intro}</p>
           </div>
           <Link href="/programs" className="link-u font-medium text-indigo">
-            About all four programs
+            About all six programs
           </Link>
         </div>
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
