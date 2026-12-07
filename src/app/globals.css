@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Remove Tailwind's default palette entirely: only the Aangan palette exists. */
+@theme {
+  --color-*: initial;
+
+  --color-indigo: #2b3a67;
+  --color-cream: #fbf7f0;
+  --color-sage: #7f9d8a;
+  --color-plum: #7a3b5e;
+  --color-ink: #1d2233;
+
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --indigo: #2b3a67;
+  --cream: #fbf7f0;
+  --sage: #7f9d8a;
+  --plum: #7a3b5e;
+  --ink: #1d2233;
+}
+
+html {
+  background: var(--cream);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--indigo);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--sage);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

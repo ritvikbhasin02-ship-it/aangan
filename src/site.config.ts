@@ -1,0 +1,61 @@
+/**
+ * Central brand / palette / flags / mode config for Aangan.
+ * NEXT_PUBLIC_* values are inlined at build time (re-build after changing them).
+ */
+
+export type SiteMode = "preview" | "prelaunch" | "live";
+
+function parseMode(value: string | undefined): SiteMode {
+  return value === "prelaunch" || value === "live" ? value : "preview";
+}
+
+const mode = parseMode(process.env.NEXT_PUBLIC_SITE_MODE);
+
+function cleanUrl(value: string | undefined, fallback: string): string {
+  const v = (value ?? "").trim().replace(/\/+$/, "");
+  return v || fallback;
+}
+
+export const siteConfig = {
+  name: "Aangan",
+  tagline: "Care, passed on.",
+  descriptor: "A children's welfare trust in formation",
+  description:
+    "Aangan is a children's welfare trust in formation, funded by two working businesses so the work doesn't wait for the next donation.",
+  /** Canonical base URL. Set NEXT_PUBLIC_SITE_URL in production. */
+  url: cleanUrl(process.env.NEXT_PUBLIC_SITE_URL, "http://localhost:3000"),
+  locale: "en_IN",
+
+  /** preview (noindex + ribbon) | prelaunch (indexable, no donations) | live */
+  mode,
+
+  /**
+   * Palette. Keep in sync with the @theme block in src/app/globals.css.
+   * Used where CSS variables are unavailable (e.g. the OG image).
+   */
+  palette: {
+    indigo: "#2B3A67",
+    cream: "#FBF7F0",
+    sage: "#7F9D8A",
+    plum: "#7A3B5E",
+    ink: "#1D2233",
+  },
+
+  flags: {
+    isPreview: mode === "preview",
+    isPrelaunch: mode === "prelaunch",
+    isLive: mode === "live",
+    /** One of the three conditions that must hold before /api/donate opens. */
+    donationsEnabled: process.env.NEXT_PUBLIC_DONATIONS_ENABLED === "true",
+    gaId: (process.env.NEXT_PUBLIC_GA_ID ?? "").trim(),
+  },
+
+  links: {
+    fashionUrl: (process.env.NEXT_PUBLIC_FASHION_URL ?? "").trim(),
+    dogUrl: (process.env.NEXT_PUBLIC_DOG_URL ?? "").trim(),
+    // TODO_REAL_DATA: public contact email (set NEXT_PUBLIC_CONTACT_EMAIL)
+    contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
+  },
+} as const;
+
+export type SiteConfig = typeof siteConfig;
