@@ -23,7 +23,7 @@ export const siteConfig = {
   description:
     "Aangan is a children's welfare trust in formation, funded by two working businesses so the work doesn't wait for the next donation.",
   /** Canonical base URL. Set NEXT_PUBLIC_SITE_URL in production. */
-  url: cleanUrl(process.env.NEXT_PUBLIC_SITE_URL, "http://localhost:3000"),
+  url: cleanUrl(process.env.NEXT_PUBLIC_SITE_URL, process.env.NODE_ENV === "production" ? "https://aangan-mu.vercel.app" : "http://localhost:3000"),
   locale: "en_IN",
 
   /** preview (noindex + ribbon) | prelaunch (indexable, no donations) | live */
@@ -55,8 +55,8 @@ export const siteConfig = {
   },
 
   links: {
-    fashionUrl: (process.env.NEXT_PUBLIC_FASHION_URL ?? "").trim(),
-    dogUrl: (process.env.NEXT_PUBLIC_DOG_URL ?? "").trim(),
+    fashionUrl: (process.env.NEXT_PUBLIC_FASHION_URL ?? "https://zari-tau.vercel.app").trim(),
+    dogUrl: (process.env.NEXT_PUBLIC_DOG_URL ?? "https://good-dog-theta.vercel.app").trim(),
     // TODO_REAL_DATA: public contact email (set NEXT_PUBLIC_CONTACT_EMAIL)
     contactEmail: (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "").trim(),
   },
